@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Audit | PromiseProof AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/audit.js') }}" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('home') }}">
+      <span class="brand-icon">✳</span>
+      <span><h2>PromiseProof</h2><small>AI CREDIBILITY AUDITOR</small></span>
+    </a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="nav-menu">
+      <a class="nav-link" href="{{ url_for('home') }}"><span class="nav-icon">◈</span>Dashboard</a>
+      <a class="nav-link" href="{{ url_for('audit_page') }}"><span class="nav-icon">⌕</span>New audit</a>
+      <a class="nav-link" href="{{ url_for('results_page') }}"><span class="nav-icon">▤</span>Audit reports</a>
+    </nav>
+    <div class="sidebar-bottom">PROMISEPROOF AI<br>Marketing with transparency.</div>
+  </aside>
+
+  <main class="main-panel">
+    <header class="topbar">
+      <div class="breadcrumb">Workspace / <strong>New audit</strong></div>
+      <div class="status-pill"><span class="status-dot"></span>Ready to analyze</div>
+    </header>
+
+    <section class="page audit-page">
+      <div class="eyebrow">New analysis</div>
+      <h1>Let's examine the <span class="gradient-text">promise.</span></h1>
+      <p class="subtitle">Provide the original advertisement and the product information you want to compare it against.</p>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="notice flash-notice">
+            {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form action="{{ url_for('audit_page') }}" method="POST"
+            enctype="multipart/form-data" id="auditForm">
+        <div class="audit-grid">
+          <div class="card form-card">
+            <div class="form-step">01 <span>ADVERTISEMENT</span></div>
+            <h2 class="section-heading">What does the ad promise?</h2>
+            <p class="small muted">Paste the exact text from your advertisement.</p>
+
+            <div class="field top-gap">
+              <label class="form-label" for="ad_text">Advertisement copy *</label>
+              <textarea class="form-control text-area" id="ad_text"
+                        name="ad_text" required
+                        placeholder="Example: Get your order delivered within 24 hours. Enjoy premium quality at the lowest price."></textarea>
+            </div>
+
+            <label class="form-label">Or upload an ad image (optional)</label>
+            <label class="upload-zone" id="uploadZone" for="ad_image">
+              <input type="file" id="ad_image" name="ad_image"
+                     accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+              <span class="upload-symbol">↑</span>
+              <strong id="uploadTitle">Drop your ad image here</strong>
+              <span class="small muted" id="uploadDescription">PNG, JPG or WEBP · Maximum 8 MB</span>
+            </label>
+          </div>
+
+          <div class="card form-card">
+            <div class="form-step">02 <span>PRODUCT EVIDENCE</span></div>
+            <h2 class="section-heading">What does the product page say?</h2>
+            <p class="small muted">Paste the relevant product description, delivery terms, pricing or specifications.</p>
+
+            <div class="field top-gap">
+              <label class="form-label" for="product_text">Product-page information *</label>
+              <textarea class="form-control text-area" id="product_text"
+                        name="product_text" required
+                        placeholder="Example: Orders are usually dispatched within 2 days. Delivery takes 5–7 business days."></textarea>
+            </div>
+
+            <div class="field">
+              <label class="form-label" for="reviews">Customer reviews (optional)</label>
+              <textarea class="form-control reviews-area" id="reviews"
+                        name="reviews"
+                        placeholder="Paste customer feedback to provide additional context."></textarea>
+            </div>
+            
+<div class="field">
+    <label class="form-label" for="reviews_file">
+        Upload customer reviews (CSV, Excel, TXT, Word or PDF)
+    </label>
+    <input
+        class="form-control"
+        type="file"
+        id="reviews_file"
+        name="reviews_file"
+        accept=".csv,.xlsx,.xls,.txt,.docx,.pdf"
+    >
+</div>
+
+
+            <div class="notice">
+              <strong>Evidence matters.</strong> The AI compares supplied text.
+              It cannot independently establish whether a claim is true.
+            </div>
+
+            <button class="btn btn-primary submit-btn" id="analyzeBtn" type="submit">
+              ✳ Analyze marketing claims <span>→</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+</body>
+</html>

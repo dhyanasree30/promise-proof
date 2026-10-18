@@ -1,0 +1,12 @@
+
+Flask
+pandas
+scikit-learn
+sentence-transformers
+pytesseract
+Pillow
+pandas
+openpyxl
+xlrd
+python-docx
+pypdf
